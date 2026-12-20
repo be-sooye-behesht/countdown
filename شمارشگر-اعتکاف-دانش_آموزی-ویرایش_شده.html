@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شمارشگر اعتکاف دانش‌آموزی | مؤسسه فرهنگی به سوی بهشت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071521;--gold:#e9c77b;--white:#f7f5ef;--muted:#aab9c4;--line:#294456}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--white);font-family:"Vazirmatn","IRANSansX","IRANSans","Segoe UI",Tahoma,sans-serif}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#18364a 0%,transparent 55%),linear-gradient(145deg,#071521,#0b1c2a 60%,#06111b)}
+main{width:min(94vw,1500px);text-align:center;padding:2vh 2vw}
+.bism{font-size:clamp(14px,1.6vw,24px);color:var(--gold);margin-bottom:2vh}
+h1{font-size:clamp(28px,4.4vw,68px);line-height:1.35;margin:0 0 .7vh;font-weight:800}
+.institute{font-size:clamp(19px,2.5vw,36px);font-weight:700;color:var(--gold);margin-bottom:2.4vh}
+.subtitle{font-size:clamp(16px,2vw,30px);color:var(--white);margin-bottom:3vh}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.5vw,22px);direction:rtl}
+.unit{background:linear-gradient(150deg,#183448,#0d2232);border:1px solid var(--line);border-radius:clamp(12px,1.5vw,24px);padding:clamp(12px,2.5vw,34px) 8px;box-shadow:0 12px 35px #0005,inset 0 1px 0 #ffffff12}
+.num{font-variant-numeric:tabular-nums;font-size:clamp(48px,10vw,150px);font-weight:800;line-height:1.05;color:var(--gold);text-shadow:0 0 25px #e9c77b22}
+.label{font-size:clamp(14px,2vw,28px);color:var(--white);margin-top:1vh}
+#status{margin-top:2.5vh;font-size:clamp(15px,1.8vw,26px);color:#fff}
+.details{display:flex;justify-content:center;gap:clamp(18px,5vw,80px);flex-wrap:wrap;margin-top:3vh;color:var(--muted);font-size:clamp(13px,1.55vw,22px)}
+.details strong{color:var(--white)}
+.footer{margin-top:2.5vh;color:var(--gold);font-size:clamp(13px,1.5vw,21px)}
+.controls{position:fixed;bottom:14px;left:14px;opacity:.25;transition:opacity .2s}
+.controls:hover{opacity:1}
+button{background:#183448;color:#fff;border:1px solid #547084;border-radius:9px;padding:9px 13px;font:inherit;cursor:pointer}
+@media(max-width:650px){.timer{grid-template-columns:repeat(2,1fr)}main{padding:2vh 3vw}.subtitle{margin-bottom:2vh}.details{margin-top:2vh}.footer{margin-top:2vh}}
+</style>
+</head>
+<body>
+<main>
+  <div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1>چهارمین اعتکاف دانش‌آموزی</h1>
+  <div class="institute">مؤسسه فرهنگی به سوی بهشت</div>
+  <div class="subtitle" id="subtitle">زمان باقی‌مانده تا آغاز اعتکاف</div>
+  <section class="timer" aria-live="off">
+    <div class="unit"><div class="num" id="days">۰۰</div><div class="label">روز</div></div>
+    <div class="unit"><div class="num" id="hours">۰۰</div><div class="label">ساعت</div></div>
+    <div class="unit"><div class="num" id="minutes">۰۰</div><div class="label">دقیقه</div></div>
+    <div class="unit"><div class="num" id="seconds">۰۰</div><div class="label">ثانیه</div></div>
+  </section>
+  <div id="status">در انتظار آغاز اعتکاف...</div>
+  <div class="details">
+    <div>آغاز: <strong>چهارشنبه ۲ دی ۱۴۰۵، ساعت ۰۵:۰۹ بامداد</strong></div>
+    <div>پایان: <strong>جمعه ۴ دی ۱۴۰۵، ساعت ۱۶:۴۳</strong></div>
+  </div>
+  <div class="footer">سه روز هم‌نشینی با قرآن، دعا و بندگی</div>
+</main>
+<div class="controls"><button id="full">نمایش تمام‌صفحه</button></div>
+<script>
+const startAt = new Date("2026-12-23T05:09:00+03:30").getTime();
+const endAt = new Date("2026-12-25T16:43:00+03:30").getTime();
+const fa = n => String(n).padStart(2,"0").replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function tick(){
+  const now=Date.now();
+  let target, subtitle, status;
+  if(now<startAt){
+    target=startAt;
+    subtitle="زمان باقی‌مانده تا آغاز اعتکاف";
+    status="اعتکاف به‌زودی آغاز می‌شود";
+  } else if(now<endAt){
+    target=endAt;
+    subtitle="زمان باقی‌مانده تا پایان اعتکاف";
+    status="اعتکاف در جریان است؛ هر لحظه، فرصتی برای بندگی";
+  } else {
+    target=now;
+    subtitle="چهارمین اعتکاف دانش‌آموزی";
+    status="اعتکاف به پایان رسیده است؛ قبول باشد";
+  }
+  document.getElementById("subtitle").textContent=subtitle;
+  document.getElementById("status").textContent=status;
+  const s=Math.max(0,Math.floor((target-now)/1000));
+  const d=Math.floor(s/86400), h=Math.floor((s%86400)/3600), m=Math.floor((s%3600)/60), sec=s%60;
+  document.getElementById("days").textContent=fa(d);
+  document.getElementById("hours").textContent=fa(h);
+  document.getElementById("minutes").textContent=fa(m);
+  document.getElementById("seconds").textContent=fa(sec);
+}
+tick();setInterval(tick,1000);
+document.getElementById("full").addEventListener("click",()=>{
+ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+ else document.exitFullscreen?.();
+});
+</script>
+</body>
+</html>
